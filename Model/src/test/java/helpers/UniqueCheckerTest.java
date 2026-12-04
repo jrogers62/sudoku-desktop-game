@@ -42,4 +42,16 @@ public class UniqueCheckerTest {
 
         assertTrue(UniqueChecker.checkUnique(fields));
     }
+
+
+    @Test
+    void testCheckUnique_AllNotUnique() {
+        SudokuField[] fields = {
+                new SudokuField(1), new SudokuField(1), new SudokuField(1),
+                new SudokuField(1), new SudokuField(1), new SudokuField(1),
+                new SudokuField(1), new SudokuField(1), new SudokuField(1)
+        };
+
+        assertFalse(UniqueChecker.checkUnique(fields));
+    }
 }
